@@ -1,3 +1,4 @@
+
 const products = [
   { id: 1,  name: "Laptop Pro 14",     category: "electronics", price: 54000000, stock: 3,  tags: ["imported", "popular", "warranty"] },
   { id: 2,  name: "USB-C Cable 1m",    category: "electronics", price: 180000,   stock: 0,  tags: ["essential", "cheap"] },
@@ -24,7 +25,9 @@ const products = [
   { id: 20, name: "Desk Organizer",    category: "stationery",  price: 540000,   stock: 6,  tags: ["office", "new"] }
 ];
 
-products.forEach(function(product) {
+
+
+products.forEach( product => {
     if(product.stock === 0) {
         product.isAvailble = false
     }else{
@@ -33,31 +36,28 @@ products.forEach(function(product) {
 })
 
 //Warehouse report
-function warehouseStock(products) {
-    let warehouseStock =  products.map(function(product) {
-        return product.price
-    }).reduce(function(totalPrice , itemPrice){
+const warehouseStock = products => {
+    const warehouseStock =
+    products.map( product => product.price)
+    .reduce( (totalPrice , itemPrice) => {
         return totalPrice + itemPrice
-    } , 0)
+    },0)
     return warehouseStock
 }
 
-function averageProductsPrice(products) {
-    let listItemPrice = products.map(function(product) {
-        return product.price
-    })
-    let totalPrice = listItemPrice.reduce(function(totalPrice , itemPrice){
-        return totalPrice + itemPrice
-    })
+
+const averageProductsPrice = products => {
+    const listItemPrice = products.map(product => product.price)
+    const totalPrice = listItemPrice.reduce((totalPrice , itemPrice) => totalPrice + itemPrice ,0)
     return totalPrice / (listItemPrice.length)
 }
 
-function highestPrice(products) {
-    let highestPrice = 0
-    let listItemPrice = products.map(function(product) {
-        return product.price
-    })
-    listItemPrice.forEach(function(itemPrice){
+
+const highestPrice = (products) => {
+    const highestPrice = 0
+    const listItemPrice =
+    products.map( product => product.price)
+    listItemPrice.forEach(itemPrice => {
         if(itemPrice > highestPrice) {
             highestPrice = itemPrice
         }
@@ -65,39 +65,28 @@ function highestPrice(products) {
     return highestPrice
 }
 
+
 // Filter and search
-function lowStock(products) {
-    let lowStock = products.filter(function(product) {
-        return product.stock < 5
-    }).map(function(product){
-        return product.name
-    })
+const lowStock = (products) => {
+    const lowStock =
+    products.filter( product => product.stock < 5)
+    .map(product => product.name)
      return lowStock
 }
 
-let categoryElectronicsItem = products.filter(function(product) {
-    return product.category === 'electronics'
-})
 
-let categoryClothingItem = products.filter(function(product) {
-    return product.category === 'clothing'
-})
 
-let categoryGroceryItem = products.filter(function(product) {
-    return product.category === 'grocery'
-})
-let categoryStationeryItem = products.filter(function(product) {
-    return product.category === 'stationery'
-})
+const categoryElectronicsItem = products.filter(product =>  product.category === 'electronics')
+const categoryClothingItem = products.filter(product => product.category === 'clothing')
+const categoryGroceryItem = products.filter(product => product.category === 'grocery')
+const categoryStationeryItem = products.filter(product => product.category === 'stationery')
 
-function searchByTag(tag) {
-    return searching(products , tag)
-}
 
-function searching(products , tag){
-    let productsSearchedByTag = []
-    let productsId = []
-    products.forEach(function(product){
+const searchByTag = tag => searching(products , tag)
+const searching = (products , tag) => {
+    const productsSearchedByTag = []
+    const productsId = []
+    products.forEach(product => {
         if((product.tags).includes(tag) && !productsId.includes(product.id)) {
                 productsSearchedByTag.push(product)
                 productsId.push(product.id)
@@ -107,37 +96,30 @@ function searching(products , tag){
 }
 
 // Change and transformation
-function productsNameList(products) {
-    let productsNameList = []
-    products.forEach(function(product) {
-        productsNameList.push(product.name)
-    })
+const productsNameList = products => {
+    const productsNameList = []
+    products.forEach(product => productsNameList.push(product.name))
     return productsNameList
 }
 
-    function applyDiscount(category , discount) {
-        let categoryItem = products.filter(function(product) {
-            return product.category === category
-        })
-        let newCategoryItem = categoryItem.map(function(product) {
-            let newItem = {...product}
-            newItem.price = newItem.price * (1 - discount / 100)
+
+ const applyDiscount = (category , discount) => {
+        const categoryItem = products.filter(product => product.category === category)
+        const  newCategoryItem = categoryItem.map(product =>{
+            const newItem = {...product}
+            newItem.price = newItem.price - (newItem.price * (discount / 100))
             return newItem
         })
         return newCategoryItem
 }
 
 // Sorting
-function sortByPrice() {
-    let productsSorted = products.toSorted(function(a,b) {
-        return a.price - b.price
-    })
+const sortByPrice = () => {
+    const productsSorted = products.toSorted((a,b) => a.price - b.price)
     return productsSorted
 }
 
-function sortByName() {
-    let productsSorted = products.toSorted(function(a,b) {
-        return a.name.localeCompare(b.name , 'en' , {sensitivity : 'base'})
-    });
+const sortByName = () => {
+    const productsSorted = products.toSorted((a,b) => a.name.localeCompare(b.name , 'en' , {sensitivity : 'base'}));
     return productsSorted
 }
