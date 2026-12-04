@@ -54,7 +54,7 @@ const averageProductsPrice = products => {
 
 
 const highestPrice = (products) => {
-    const highestPrice = 0
+    let highestPrice = 0
     const listItemPrice =
     products.map( product => product.price)
     listItemPrice.forEach(itemPrice => {
